@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>brony</title>
+	<link rel="stylesheet" href="style.css">
+	
+	<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+	<meta http-equiv="Pragma" content="no-cache" />
+	<meta http-equiv="Expires" content="0" />
+</head>
+<body>
+
+	<div class="page-header">
+		scrolls.html
+		<div hidden>tehee</div>
+	</div>
+	<div class="page-body-really">
+		
+		<div class="column">
+			<div class="panel scroll-viewer">
+				<table id="label-list">
+				<thead>
+					<th>Label</th>
+					<th>Effect</th>
+				</thead>
+				<tbody>
+					<tr>
+						<td>PLACE</td>
+						<td>Holder</td>
+					</tr>
+				</tbody>
+				</table>
+			</div>
+		</div>
+		
+		<div class="column">
+			<div class="panel effect-assigner">
+				<table id="effect-list">
+				<thead>
+					<th style="width: 5em"></th>
+					<th style="width: 1%"></th>
+					<th></th>
+				</thead>
+				<tbody>
+					<tr>
+						<td>BRUUUUHHHHHH</td>
+					</tr>
+				</tbody>
+				</table>
+			</div>
+			
+			<div class="panel session-panel">
+				<input type="checkbox" name="autosavebox" id="autosavebox" title="invoke save everytime a label has its effect changed"></input><label for="autosavebox" title="invoke save everytime a label has its effect changed">auto</label>
+				<span class="clickable" id="savebutton" title="save this session under the name chosen">save</span> <span style="color: darkgoldenrod" id="unsavedindicator" title="take a guess">*unsaved</span>
+				<br>
+				<input type="text" placeholder="charname" title="name of the character this scroll record is for" id="savename"></input>
+				<br><br>
+				<span class="clickable" id="clearbutton" title="disable autosave, void label effects and remove name.&#10;like file &gt; new lol">clear</span>
+			</div>
+		</div>
+		
+	</div>
+	
+	<div class="page-footer" style="text-align: left;">
+		saved sessions
+		<div class="instructions">
+			click to load one, rightclick to destroy it. <span style="color: #cd4242">no confirmations made</span>
+		</div>
+		<div id="all-sessions">
+			none yet lol
+		</div>
+	</div>
+	
+	<div class="page-footer" style="text-align: left;">
+		export/import
+		<div class="instructions">
+			use this to "manually" "save" your session<br>
+			copy this gigantic JSON string and put it somewhere safe
+		</div>
+		<textarea id="export-data" cols="100" readonly></textarea><br>
+		
+		<div class="instructions">
+			or paste your JSON session here and hit enter to load it
+		</div>
+		<textarea id="import-data" cols="100"></textarea><br>
+	</div>
+	
+	<div class="page-footer">
+		<div class="instructions">
+		how 5 use<br>
+		- select a pair of scroll label and scroll effect to assign said effect to said label<br>
+		- click or rightclick anywhere outside the tables to deselect<br>
+		- rightclick any scroll label to unassign the effect<br>
+		- hover over a scroll effect to highlight labels with it assigned<br>
+		- hover over buttons below to know what they do (debug)<br>
+		- session saving works only if your browser supports localStorage. give me a test run before committing
+		</div>
+	</div>
+	
+	<!-- &#10; is a new line -->
+	
+	<button type="button" title="updates all row displays, usually colorizing things as intended and updating count based on internal numbers&#10;&#10;click me if counts or labels are wrong" onclick="sanityCleanup()">force display update</button><br>
+	<button type="button" title="NOT YET IMPLEMENTED NOT YET IMPLEMENTED&#10;do a recount&#10;&#10;click me if display update did not help" onclick="sanityCleanup()">something is REALLY fucked up</button><br>
+	<button id="nukebutton" type="button" title="removes ALL entries in localStorage on next page unload. this is pretty much all saved sessions.&#10;&#10;click me if a session is glitchy or... idk" onclick="NUKESTORAGE()">nuke localStorage</button><br>
+	
+</body>
+<script src="bullshit.js" defer></script>
+</html>

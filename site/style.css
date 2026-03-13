@@ -1,0 +1,108 @@
+body {
+	font-family: Arial, sans-serif;
+	background-color: #111;
+	color: darkgrey;
+	font-family: Cambria;
+	font-size: 16px;
+}
+
+ul {
+	list-style-type: none;
+	padding: 0;
+	margin: 0;
+}
+
+@keyframes shiftleftfast {
+	0% {
+		background-position: 0% 50%;
+	}
+	100% {
+		background-position: 200% 50%;
+	}
+}
+
+table {
+	border-spacing: 0;
+	text-shadow: 0px 0px 3px black;
+}
+
+.page-header, .page-footer {
+	display: block;
+	/*width: 100%;*/
+	padding: 10px;
+	text-align: center;
+	font-size: 32px;
+	
+	background-color: #1b401a;
+	border: 1px solid #0b1d0c;
+}
+.instructions {
+	text-align: left;
+	font-size: 12px
+}
+
+.page-body-really {
+	display: inline-grid;
+	grid-auto-flow: column;
+	grid-template-columns: 1fr 1fr;
+	padding: 10px;
+	gap: 1rem;
+	
+	background-color: #1b401a;
+	border: 1px solid #0b1d0c;
+}
+
+.column {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: space-evenly;
+}
+
+.effect-count {
+	text-align: right;
+}
+.effect-toomany {
+	color: red;
+}
+.effect-fulfilled {
+	color: #b8860b66;
+}
+.selected-shineblue {
+	background-image: linear-gradient(to right, #005AFF, #00D8FF, #005AFF);
+	background-size: 200% auto;
+	/*background-clip: text;*/
+	/*color: transparent;*/
+	color: white;
+	animation: shiftleftfast 1s linear infinite;
+}
+
+.highlight {
+	color: white;
+}
+.highlight-pair {
+	color: yellow;
+}
+
+.panel {
+	width: 80%;
+	padding: 10px;
+	background-color: #1f2a1e;
+	border: 1px solid #007402;
+}
+.panel table {
+	width: 100%;
+	table-layout: fixed;
+}
+
+.effect-assigner table {
+	table-layout: auto;
+	white-space: nowrap;
+}
+
+.clickable, .clickable-mini {
+	cursor: pointer;
+}
+.clickable:hover {
+	color: white;
+}
